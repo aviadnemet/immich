@@ -1,10 +1,11 @@
 <script lang="ts">
+  import { languageManager } from '#lib/managers/language-manager.svelte.ts';
   import { executeMutation } from '#lib/queries/client.ts';
   import { mergePeopleMutation } from '#lib/queries/person.query.ts';
   import { getPeopleThumbnailUrl } from '#lib/utils.ts';
   import { type PersonResponseDto } from '@immich/sdk';
   import { FormModal, Icon, IconButton } from '@immich/ui';
-  import { mdiArrowLeft, mdiCallMerge, mdiSwapHorizontal } from '@mdi/js';
+  import { mdiArrowLeft, mdiArrowRight, mdiCallMerge, mdiSwapHorizontal } from '@mdi/js';
   import { onMount, tick } from 'svelte';
   import { t } from 'svelte-i18n';
   import ImageThumbnail from '../components/assets/thumbnail/ImageThumbnail.svelte';
@@ -79,7 +80,11 @@
         <div></div>
         <div class="flex h-full flex-col items-center justify-center">
           <div class="flex h-full items-center justify-center">
-            <Icon icon={mdiCallMerge} size="48" class="rotate-90 dark:text-white" />
+            <Icon
+              icon={mdiCallMerge}
+              size="48"
+              class="{languageManager.rtl ? '-rotate-90' : 'rotate-90'} dark:text-white"
+            />
           </div>
         </div>
         <div>
@@ -118,7 +123,9 @@
     {:else}
       <div class="grid w-full grid-cols-1 gap-2">
         <div class="px-2">
-          <button type="button" onclick={() => (choosePersonToMerge = false)}> <Icon icon={mdiArrowLeft} /></button>
+          <button type="button" onclick={() => (choosePersonToMerge = false)}>
+            <Icon icon={languageManager.rtl ? mdiArrowRight : mdiArrowLeft} />
+          </button>
         </div>
         <div class="flex items-center justify-center">
           <!-- eslint-disable-next-line better-tailwindcss/no-concatenated-classes -->
